@@ -1,0 +1,14 @@
+.blocked-notice {
+  border-color: #f3b4a8;
+  background: #fff8f6;
+}
+.blocked-notice h3 {
+  color: #a83220;
+}
+.blocked-notice p {
+  line-height: 1.55;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}

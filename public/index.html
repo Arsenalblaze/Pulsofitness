@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <meta name="description" content="Pulso Fitness — O teu ritmo. A tua força. A tua evolução.">
+  <title>Pulso Fitness | O teu ritmo. A tua força.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/conversations.css">
+  <link rel="stylesheet" href="css/account-blocking.css">
+</head>
+<body>
+  <div id="toast-region" aria-live="polite"></div>
+  <div class="processing-overlay" id="processing-overlay" aria-hidden="true">
+    <div class="processing-card" role="status">
+      <span class="processing-spinner" aria-hidden="true"></span>
+      <strong>A processar...</strong>
+    </div>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Pulso Fitness - início">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span>PULSO<span class="brand-accent">FITNESS</span></span>
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+    <nav class="main-nav" id="main-nav">
+      <a href="#home">Início</a><a href="#workouts">Treinos</a><a href="#equipment">Equipamentos</a>
+      <a href="#rooms">Salas</a><a href="#trainers">Treinadores</a><a href="#plans">Planos</a>
+      <a href="#faq">FAQ</a><a href="#contact">Contactos</a>
+    </nav>
+    <div class="header-actions" id="header-actions">
+      <button class="btn btn-ghost btn-small" data-action="login">Entrar</button>
+      <button class="btn btn-ghost btn-small" data-action="login-admin">Login admin</button>
+      <button class="btn btn-primary btn-small" data-action="register">Criar conta</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero" id="home">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content container">
+        <span class="eyebrow light-eyebrow"><span class="pulse-dot"></span> MAIS FORÇA. MAIS VIDA.</span>
+        <h1 id="hero-title">O teu ritmo.<br><span>A tua evolução.</span></h1>
+        <p id="hero-description">Treina com propósito, acompanha a tua evolução e descobre tudo o que podes alcançar.</p>
+        <div class="hero-actions"><button class="btn btn-primary" data-action="register">Começar agora <span>→</span></button><a class="btn btn-outline-light" href="#workouts">Explorar treinos</a></div>
+        <div class="hero-contact" id="hero-contact"></div>
+      </div>
+      <div class="hero-controls">
+        <button id="hero-prev" aria-label="Imagem anterior">←</button><div id="hero-dots"></div><button id="hero-next" aria-label="Imagem seguinte">→</button>
+      </div>
+      <div class="hero-counter" id="hero-counter">01 / 04</div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid"><div><strong>01</strong><span>Treina ao teu ritmo</span></div><div><strong>02</strong><span>Acompanhamento profissional</span></div><div><strong>03</strong><span>Equipamentos preparados</span></div><div><strong>04</strong><span>Uma comunidade que motiva</span></div></div>
+    </section>
+
+    <section class="section container" id="workouts">
+      <div class="section-heading"><div><span class="eyebrow">ENCONTRA O TEU RITMO</span><h2>Treinos para todos<br><span>os objetivos.</span></h2></div><a class="text-link" href="#all-workouts">Ver todos os treinos <b>→</b></a></div>
+      <div class="card-grid" id="home-workouts"></div>
+    </section>
+
+    <section class="today-section">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow light-eyebrow">A TUA PRÓXIMA SESSÃO</span><h2>Treinos de <span>hoje.</span></h2><p class="section-subtitle">Consulta a programação e reserva o teu lugar.</p></div><a class="text-link light-link" href="#schedule">Ver calendário <b>→</b></a></div>
+        <div class="today-grid" id="today-workouts"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="equipment">
+      <div class="section-heading"><div><span class="eyebrow">PREPARADO PARA TI</span><h2>Equipamentos que<br><span>elevam o treino.</span></h2></div><a class="text-link" href="#all-equipment">Mostrar mais <b>→</b></a></div>
+      <div class="card-grid" id="home-equipment"></div>
+    </section>
+
+    <section class="rooms-section" id="rooms">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">ESPAÇO PARA EVOLUIR</span><h2>Conhece as <span>nossas salas.</span></h2></div><a class="text-link" href="#all-rooms">Mostrar mais <b>→</b></a></div>
+        <div class="room-grid" id="home-rooms"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="trainers">
+      <div class="section-heading"><div><span class="eyebrow">AO TEU LADO</span><h2>Quem acompanha<br><span>a tua evolução.</span></h2></div><a class="text-link" href="#all-trainers">Conhecer equipa <b>→</b></a></div>
+      <div class="trainer-grid" id="home-trainers"></div>
+    </section>
+
+    <section class="schedule-section" id="schedule">
+      <div class="container schedule-wrap">
+        <div><span class="eyebrow light-eyebrow">ORGANIZA A TUA SEMANA</span><h2>O próximo passo<br>começa com <span>um plano.</span></h2><p>Consulta as sessões, escolhe o horário e agenda o teu treino de forma simples.</p><button class="btn btn-primary" data-action="book">Agendar treino <b>→</b></button></div>
+        <div class="schedule-preview" id="schedule-preview"></div>
+      </div>
+    </section>
+
+    <section class="section container" id="plans">
+      <div class="section-heading centered"><div><span class="eyebrow">ESCOLHE O TEU CAMINHO</span><h2>Um plano para cada <span>objetivo.</span></h2><p class="section-subtitle">Conhece as opções e encontra a que combina contigo.</p></div></div>
+      <div class="plans-grid" id="home-plans"></div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-wrap"><div><span class="eyebrow">TENS DÚVIDAS?</span><h2>Temos respostas<br><span>para ti.</span></h2><p class="section-subtitle">Encontra aqui algumas informações úteis antes de começares.</p><a class="text-link" href="#contact">Ainda tens dúvidas? Contacta-nos →</a></div><div class="faq-list" id="faq-list"></div></div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-wrap"><div><span class="eyebrow light-eyebrow">ESTAMOS À TUA ESPERA</span><h2>O teu próximo<br>capítulo começa <span>aqui.</span></h2><p>Fala connosco ou visita as nossas instalações. Será um prazer receber-te.</p><div class="contact-actions"><a class="btn btn-primary" id="contact-phone-btn" href="tel:+244000000000">Ligar agora</a><a class="btn btn-outline-light" id="contact-map-btn" href="#" target="_blank" rel="noopener">Ver localização</a></div></div><div class="contact-details" id="contact-details"></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-top"><div><a class="brand footer-brand" href="#home"><span class="brand-mark"><i></i><i></i><i></i></span><span>PULSO<span class="brand-accent">FITNESS</span></span></a><p>O teu ritmo. A tua força. A tua evolução.</p></div><div><h4>Explorar</h4><a href="#workouts">Treinos</a><a href="#equipment">Equipamentos</a><a href="#rooms">Instalações</a><a href="#plans">Planos</a></div><div><h4>Ajuda</h4><a href="#faq">Perguntas frequentes</a><a href="#contact">Contactos</a><a href="#" data-action="support">Suporte</a></div><div><h4>Segue-nos</h4><div class="social-links" id="footer-social"></div><p class="footer-location" id="footer-location"></p></div></div><div class="container footer-bottom"><span>© <span id="year"></span> Pulso Fitness. Todos os direitos reservados.</span><span>Feito para evoluir contigo.</span></div></footer>
+
+  <button class="floating-support" id="floating-support" data-action="support" aria-label="Abrir suporte"><span>✉</span><b>Suporte</b></button>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" aria-label="Fechar">×</button><div id="modal-content"></div></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

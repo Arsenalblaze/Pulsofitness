@@ -1,0 +1,81 @@
+@keyframes processing-spin{to{transform:rotate(360deg)}}
+.form-submit.is-saving{display:inline-flex;align-items:center;gap:8px;cursor:wait}
+.button-spinner{
+  width:14px;
+  height:14px;
+  flex:0 0 14px;
+  border:2px solid currentColor;
+  border-right-color:transparent;
+  border-radius:50%;
+  animation:processing-spin .7s linear infinite;
+}
+.processing-overlay{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:grid;
+  place-items:center;
+  background:rgba(17,24,39,.42);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .15s ease,visibility .15s ease;
+}
+.processing-overlay.show{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+}
+.processing-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:17px 22px;
+  border-radius:12px;
+  background:#fff;
+  color:#172033;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+  font-size:14px;
+}
+.processing-spinner{
+  width:22px;
+  height:22px;
+  border:3px solid #f9731640;
+  border-top-color:#f97316;
+  border-radius:50%;
+  animation:processing-spin .7s linear infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  .processing-overlay{transition:none}
+  .processing-spinner,.button-spinner{animation:none}
+}
+.status-confirmed{background:#eaf8ef;color:#18834a}
+@media(max-width:820px){
+  .dashboard-shell{grid-template-columns:minmax(0,1fr)}
+  .dash-sidebar,.dash-main{min-width:0}
+  .site-header{
+    height:auto;
+    min-height:68px;
+    flex-wrap:wrap;
+    row-gap:8px;
+    padding:10px 16px;
+  }
+  .brand{flex:1}
+  .mobile-menu{margin-left:auto}
+  .main-nav{top:100%}
+  .header-actions{
+    order:3;
+    flex:0 0 100%;
+    width:100%;
+    margin:0;
+    gap:6px;
+  }
+  .header-actions .btn{
+    display:flex;
+    flex:1;
+    min-width:0;
+    padding:9px 5px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+}
